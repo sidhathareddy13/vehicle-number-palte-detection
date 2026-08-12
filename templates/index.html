@@ -1,0 +1,174 @@
+<title>ANPR System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+h1{
+color:#333;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+video,img{
+border-radius:8px;
+border:3px solid #ddd;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#007BFF;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+th{
+background:#007BFF;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚗 Automatic Number Plate Recognition</h1>
+
+<div class="container">
+
+<!-- LIVE CAMERA -->
+<div class="card">
+
+<h2>Live Camera</h2>
+
+<img src="{{ url_for('video') }}" width="600">
+
+<br><br>
+
+<button onclick="capture()">📸 Capture Snapshot</button>
+
+</div>
+
+
+<!-- UPLOAD IMAGE -->
+<div class="card">
+
+<h2>Upload Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="image" required>
+
+<br><br>
+
+<button type="submit">Detect Plate</button>
+
+</form>
+
+</div>
+
+
+<!-- DETECTED RESULT -->
+<div class="card">
+
+<h2>Detected Plate</h2>
+
+<h3 style="color:green">{{ text }}</h3>
+
+</div>
+
+
+<!-- HISTORY -->
+<div class="card">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+
+<h2>Recent History</h2>
+
+<button onclick="capture()">📸 Capture</button>
+
+</div>
+
+<table>
+
+<tr>
+<th>Plate Number</th>
+<th>Time</th>
+</tr>
+
+{% for row in history %}
+
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function capture(){
+
+let video = document.querySelector("img")
+
+let canvas = document.createElement("canvas")
+
+canvas.width = video.width
+canvas.height = video.height
+
+let ctx = canvas.getContext("2d")
+
+ctx.drawImage(video,0,0)
+
+let link = document.createElement("a")
+
+link.download = "snapshot.png"
+link.href = canvas.toDataURL()
+
+link.click()
+
+}
+
+</script>
+
+</body>
+</html>
